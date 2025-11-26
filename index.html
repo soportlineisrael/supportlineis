@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Support Line Israel – Helping Hearts. Healing Lives.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #1b3c74;
+      --accent: #c0392b;
+      --light-bg: #f7f8fc;
+      --text: #333333;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background-color: #ffffff;
+      line-height: 1.6;
+    }
+
+    header {
+      border-bottom: 1px solid #e0e0e0;
+      background-color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 1rem;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-wrap img {
+      height: 48px;
+      width: auto;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text span:first-child {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .logo-text span:last-child {
+      font-size: 0.8rem;
+      color: #555;
+      font-style: italic;
+    }
+
+    nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #fdfdfd, var(--light-bg));
+      border-bottom: 1px solid #ececec;
+    }
+
+    .hero-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      color: var(--primary);
+      margin-top: 0;
+    }
+
+    .hero p.lead {
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-highlight {
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background-color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .hero-cta {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      display: inline-block;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      border: 2px solid var(--primary);
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #142c54;
+      border-color: #142c54;
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--primary);
+    }
+
+    .btn-ghost:hover {
+      background-color: #e2ebff;
+    }
+
+    .hero-card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      padding: 1.25rem 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .hero-card h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    section h2 {
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #ececec;
+      padding: 1rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .contact-box {
+      background-color: var(--light-bg);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid #e0e0e0;
+      font-size: 0.95rem;
+    }
+
+    .contact-box p {
+      margin: 0.3rem 0;
+    }
+
+    .contact-box strong {
+      color: var(--primary);
+    }
+
+    .inline-email {
+      font-family: "Courier New", monospace;
+      font-size: 0.9rem;
+    }
+
+    .form-card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #ececec;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .form-card p {
+      margin-top: 0;
+      font-size: 0.95rem;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 1rem;
+      margin-top: 0.5rem;
+    }
+
+    form .full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.15rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.4rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid #c8c8c8;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    footer {
+      background-color: #111827;
+      color: #e5e7eb;
+      font-size: 0.8rem;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    footer a {
+      color: #bfdbfe;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none; /* Simple for now; can add a mobile menu later */
+      }
+
+      form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Logo / Nav -->
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrap">
+        <!-- Replace logo.png with your actual logo file name -->
+        <img src="logo.png" alt="Support Line Israel logo">
+        <div class="logo-text">
+          <span>Support Line Israel</span>
+          <span>Helping Hearts. Healing Lives.</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#who-we-help">Who We Help</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Emotional & Spiritual Support Across Eretz Yisrael</h1>
+        <p class="lead">
+          A chesed-based initiative helping young boys, girls, men, women, and families
+          find warm, sensitive, and affordable therapeutic support.
+        </p>
+
+        <div class="hero-highlight">
+          We quietly help match each person with the therapist who truly fits their
+          personality and needs — with confidentiality, care, and heart.
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn-primary" href="#intake-form">Fill Out the Intake Form</a>
+          <a class="btn-ghost" href="mailto:affordabletherapyisrael@gmail.com">Email Us Directly</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Confidential. Caring. Affordable.</h3>
+        <p>
+          Through the generosity of donors and chesed partners, therapy costs can be
+          subsidized so that no one is ever turned away because of finances.
+        </p>
+        <p>
+          Every situation is handled with sensitivity and discretion. You are never alone.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- About -->
+    <section id="about">
+      <h2>About Support Line Israel</h2>
+      <p>
+        We are reaching out on behalf of a chesed-based organization dedicated to supporting young
+        boys, girls, men, women, and families across Eretz Yisrael who are struggling emotionally,
+        spiritually, or who may be feeling overwhelmed by the pressures of life. Over the years, we
+        have quietly helped many individuals and families find the right therapist, the right guidance,
+        and most importantly — the right heart.
+      </p>
+      <p>
+        <em>Baruch Hashem</em>, we have been blessed to build a strong network of warm, skilled, and
+        sensitive therapists throughout Israel. Through the generosity of donors and chesed partners,
+        we are able to subsidize therapy costs and arrange high-quality sessions at extremely
+        affordable rates, ensuring that no one is ever turned away because of finances.
+      </p>
+    </section>
+
+    <!-- Who We Help + Types of Challenges -->
+    <section id="who-we-help">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Who We Help</h3>
+          <p>We are here for:</p>
+          <ul>
+            <li>Young boys and girls</li>
+            <li>Bochurim and seminary girls</li>
+            <li>Yungeleit and couples</li>
+            <li>Parents and families</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Common Challenges</h3>
+          <p>We regularly see situations such as:</p>
+          <ul>
+            <li>Emotional pain, anxiety, or low mood</li>
+            <li>Confusion or burnout from learning or work</li>
+            <li>Addictions or unhealthy behaviors</li>
+            <li>Family tension and shalom bayis struggles</li>
+            <li>Feeling alone and simply needing someone to talk to</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+      <h2>How It Works</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Reach Out</h3>
+          <p>
+            If someone you know may benefit from support, the first step is very simple:
+            fill out the short intake form below or email us directly.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Personal Guidance</h3>
+          <p>
+            A member of our team will reach out personally and discreetly to better
+            understand the situation and the type of support needed.
+          </p>
+        </div>
+        <div class="card">
+          <h3>3. Thoughtful Matching</h3>
+          <p>
+            We work to match each person with a therapist who fits their personality,
+            background, and needs — with warmth and sensitivity.
+          </p>
+        </div>
+        <div class="card">
+          <h3>4. Ongoing Support</h3>
+          <p>
+            When possible, we help with subsidized therapy rates so that finances
+            are not a barrier to receiving help.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Email Info -->
+    <section id="contact">
+      <h2>Contact & Referrals</h2>
+      <div class="grid-2">
+        <div class="contact-box">
+          <p>
+            Everything is handled with the highest level of confidentiality, and we offer
+            personal guidance throughout the entire process. Many have already benefited,
+            and we are now expanding our reach so we can help even more.
+          </p>
+          <p><strong>Email:</strong> <span class="inline-email">affordabletherapyisrael@gmail.com</span></p>
+          <p>
+            You are welcome to share this page and the intake form with anyone who could
+            benefit from our assistance.
+          </p>
+        </div>
+
+        <!-- Intake Form -->
+        <div id="intake-form" class="form-card">
+          <h3>Brief Intake Form</h3>
+          <p>
+            You can fill this out and click “Send” to open your email program
+            with the information ready to send to us.
+          </p>
+          <form action="mailto:affordabletherapyisrael@gmail.com" method="post" enctype="text/plain">
+            <div>
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="Full Name">
+            </div>
+            <div>
+              <label for="age">Age</label>
+              <input type="text" id="age" name="Age">
+            </div>
+            <div>
+              <label for="location">City / Neighborhood</label>
+              <input type="text" id="location" name="City / Neighborhood">
+            </div>
+            <div>
+              <label for="phone">Phone / WhatsApp</label>
+              <input type="text" id="phone" name="Phone / WhatsApp">
+            </div>
+            <div class="full-width">
+              <label for="description">Brief Description of the Situation or Support Needed</label>
+              <textarea id="description" name="Description"></textarea>
+            </div>
+            <div class="full-width">
+              <button type="submit" class="btn-primary">Send Intake Details</button>
+            </div>
+          </form>
+          <p style="margin-top:0.75rem; font-size:0.8rem;">
+            Alternatively, you can simply email us at
+            <span class="inline-email">affordabletherapyisrael@gmail.com</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blessing / Closing -->
+    <section>
+      <p>
+        With blessings and much appreciation,<br>
+        <strong>The Support Line Israel</strong><br>
+        <em>Helping Hearts. Healing Lives.</em>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Support Line Israel. All rights reserved.
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
